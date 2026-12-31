@@ -2,7 +2,7 @@
 A browser-local pre-edit scratch-audio coverage audit for one continuous external recorder and multiple intermittent camera clips. Estimates camera starts, flags ambiguous, silent or unmatched candidates, maps estimated audio coverage and gaps, supports head/tail audition and competing-location comparison, and exports timing CSV/JSON.
 
 ## Run
-Open index.html locally or use GitHub Pages. Run the built-in original synthetic demo (30 seconds master, six clips: three matched, one repeated/ambiguous, one unrelated/unmatched, one silent), or select your own master and camera files. No upload, no account, no service.
+[Open the live app](https://razzu03.github.io/shootsync-audio-preflight/) or open `index.html` locally. Run the built-in original synthetic demo (30 seconds master, six clips: three matched, one repeated/ambiguous, one unrelated/unmatched, one silent), or select your own master and camera files. No upload, no account, no service.
 For large 4K/unsupported MOV sources, export audio-only proxies from your editor: 16 kHz mono PCM WAV, start exactly at each original clip's audio zero, with no trims, speed changes or normalization that changes timing. Keep original filenames/IDs. Browser-compatible WAV and H.264/AAC MP4 were tested; browser codec/container support varies. A failed clip produces a decoder warning without stopping other clips.
 
 ## Review
@@ -14,4 +14,4 @@ Web Audio decodes to mono 8 kHz; 40 ms log RMS and log differential-energy ratio
 ## Repo setup
 shootsync-audio-preflight — browser-local multicamera scratch-audio sync and coverage preflight.
 Topics: audio-sync, multicam, video-editing, filmmaking, post-production, web-audio, privacy-first
-Upload all files to main → Settings → Pages → Deploy from a branch → main → /(root) → Save. Intended URL (not published): https://razzu03.github.io/shootsync-audio-preflight/
+Upload all files to main → Settings → Pages → Deploy from a branch → main → /(root) → Save. Live app: https://razzu03.github.io/shootsync-audio-preflight/
