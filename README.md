@@ -1,0 +1,17 @@
+# ShootSync Preflight v1.1
+A browser-local pre-edit scratch-audio coverage audit for one continuous external recorder and multiple intermittent camera clips. Estimates camera starts, flags ambiguous, silent or unmatched candidates, maps estimated audio coverage and gaps, supports head/tail audition and competing-location comparison, and exports timing CSV/JSON.
+
+## Run
+Open index.html locally or use GitHub Pages. Run the built-in original synthetic demo (30 seconds master, six clips: three matched, one repeated/ambiguous, one unrelated/unmatched, one silent), or select your own master and camera files. No upload, no account, no service.
+For large 4K/unsupported MOV sources, export audio-only proxies from your editor: 16 kHz mono PCM WAV, start exactly at each original clip's audio zero, with no trims, speed changes or normalization that changes timing. Keep original filenames/IDs. Browser-compatible WAV and H.264/AAC MP4 were tested; browser codec/container support varies. A failed clip produces a decoder warning without stopping other clips.
+
+## Review
+Inspect any candidate with a location, including low-confidence tentative results, toggling first/last 3 seconds independently and comparing a competing location when available. Tentative and rejected results never count toward estimated matched coverage. Mark Reviewed or Rejected; this is human workflow bookkeeping, not proof of exact sync. Re-running analysis resets these choices. Coverage is the union of non-rejected matched audio intervals, not proof of video coverage or missing footage. Exports include reference filename, seconds, coverage percent, source in/out, match/review status, candidate score/margin, anchors and warnings. Spreadsheet-safe CSV may quote leading formula markers; JSON preserves exact text.
+
+## Algorithm & limits
+Web Audio decodes to mono 8 kHz; 40 ms log RMS and log differential-energy ratio windows at 20 ms hop, weighted normalized Pearson correlation sampled across candidate location. Coarse sample search then fine evaluation of distinct candidates; whole-clip match requires score ≥.70/next-location margin ≥.10; heuristic correlation not probability. For clips ≥8 seconds, independent 4-second head/tail searches require both scores ≥.78 and margins ≥.12; if their implied offset differs by >65 ms, mark possible timing drift and exclude from coverage. Weak anchors are inconclusive. No automatic correction or guarantee of drift-free sync; a repeated motif, echo, mixing, silence, trim, recording clock drift or noise can mislead. Only clips fully inside the decoded reference are searched; positive offset corresponds to camera audio zero in the reference, not camera video/container timecode. No frame-exact timing or native NLE import. Confirm in your editor. Max recorder 30 minutes, clip 3–300 seconds, max12 clips, 150 MB/file, 500 MB total. A tested 30-minute 16 kHz mono WAV + five-minute, 40-second and 30-second clips completed in 7.38s on cloud Chrome (actual hardware varies); computation yields periodically during scanning.
+
+## Repo setup
+shootsync-audio-preflight — browser-local multicamera scratch-audio sync and coverage preflight.
+Topics: audio-sync, multicam, video-editing, filmmaking, post-production, web-audio, privacy-first
+Upload all files to main → Settings → Pages → Deploy from a branch → main → /(root) → Save. Intended URL (not published): https://razzu03.github.io/shootsync-audio-preflight/
